@@ -1,0 +1,31 @@
+/* Feats pages (parent + General Feats + Racial Feats). Loads after style.css and kaiju.css. */
+.content.pad{padding-top:32px}
+a.card.link{display:block;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card.link:hover{border-color:var(--amber);transform:translateY(-2px)}
+.card .cnt{display:inline-block;margin-top:10px;font-size:.85rem;font-weight:700;color:var(--plum)}
+@media(prefers-color-scheme:dark){.card .cnt{color:var(--amber)}}
+
+/* search bar - sticks under the mobile top bar while you scroll the list */
+.featbar{position:sticky;top:var(--side-h,0px);z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 -6vw 32px;padding:12px 6vw;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.featbar label{font-weight:700}
+.featbar input{flex:1 1 260px;max-width:480px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:inherit;font:inherit;font-size:.95rem}
+.featbar input:focus{border-color:var(--amber)}
+.featbar .count{font-size:.9rem;color:var(--muted)}
+.feat-empty{margin:0 0 24px;padding:18px 22px;border-left:6px solid var(--amber);border-radius:0 4px 4px 0;background:var(--panel)}
+
+/* feat cards */
+.feat-list{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));align-items:start;margin:0}
+.feat{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--amber);border-radius:4px;scroll-margin-top:calc(var(--side-h,0px) + 84px)}
+.feat[hidden]{display:none}
+.feat:target{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+.feat header{padding:18px 22px 12px;border-bottom:1px solid var(--line)}
+.feat h3{margin:0;font:700 1.35rem/1.25 var(--serif)}
+.feat .meta{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+.feat .meta .pre{display:inline-block;margin-left:2px;padding:1px 10px;border-radius:999px;background:var(--indigo);color:#e8eae4;font-size:.82rem;font-weight:700}
+.feat .fbody{padding:16px 22px 8px}
+.feat .fbody p{margin:0 0 .9em}
+.feat .fbody ul{margin:0 0 .9em;padding-left:1.2em}
+.feat .fbody li{margin:0 0 .6em}
+.feat .fbody li ul{margin:.6em 0 .2em}
+.feat .fbody p.fn{font-size:.88rem;color:var(--muted)}
+.feat footer{padding:10px 22px 14px;font-size:.85rem;font-weight:700;color:var(--muted)}

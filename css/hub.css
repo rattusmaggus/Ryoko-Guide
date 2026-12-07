@@ -1,0 +1,16 @@
+/* Section hub cards (Introduction + section landing pages) */
+.hub-lead{max-width:62ch;margin:0 0 28px;font-size:1.05rem;line-height:1.8}
+.hub-cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin:0}
+.hub-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px 24px 20px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:4px;text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+.hub-card:hover{border-color:var(--amber);transform:translateY(-3px);box-shadow:0 8px 20px -12px rgba(0,0,0,.35)}
+.hub-card .ico{display:grid;place-items:center;width:46px;height:46px;margin-bottom:8px;border-radius:50%;background:var(--indigo);color:var(--amber)}
+.hub-card .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hub-card h3{margin:0;font:700 1.3rem/1.25 var(--serif)}
+.hub-card p{margin:0;font-size:.98rem;line-height:1.6}
+.hub-card .kids{margin-top:4px;font-size:.85rem;line-height:1.5;color:var(--muted)}
+.hub-card .go{margin-top:auto;padding-top:14px;font-weight:700;font-size:.92rem;color:var(--plum)}
+@media(prefers-color-scheme:dark){.hub-card .go{color:var(--amber)}}
+.hub-cards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.hub-card .go::after{content:" \2192";display:inline-block;transition:transform .15s}
+.hub-card:hover .go::after{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.hub-card,.hub-card .go::after{transition:none}}

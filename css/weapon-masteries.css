@@ -1,0 +1,86 @@
+/* Advance Weapon Masteries – main page + subpages. Loads after style.css and kaiju.css. */
+
+/* shared bits (subpages have no banner) */
+.hero.plain h1{max-width:none}
+.content.pad{padding-top:32px}
+.back{margin:0 0 20px;font-weight:700}
+.back a{text-decoration:none;color:var(--plum)}
+.back a:hover{text-decoration:underline}
+@media(prefers-color-scheme:dark){.back a{color:var(--amber)}}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.linkrow.pager{justify-content:space-between;margin-top:32px}
+.btn{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:inherit;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--amber);background:var(--amber);color:#1b2338}
+a.card.link{display:block;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card.link:hover{border-color:var(--amber);transform:translateY(-2px)}
+.sec p a,.terms a,.note a{color:inherit;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
+.foot-notes{margin:24px 0;color:var(--muted);font-size:.92rem}
+.foot-notes p{margin:0 0 .6em}
+
+/* formulas */
+.formulas{display:grid;gap:10px;margin:18px 0}
+.formula{padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:0 4px 4px 0;font-weight:700}
+.terms dd .formulas{margin:14px 0 0}
+
+/* small tables */
+table.s{min-width:0;max-width:720px}
+table.center td{text-align:center}
+table.center th{text-align:center}
+table.prop{min-width:620px}
+table.prop tbody th{width:11em;background:var(--panel);color:var(--ink);font-weight:700}
+
+/* collapsible weapon tables */
+details.tog{margin:16px 0;border:1px solid var(--line);border-top:5px solid var(--amber);border-radius:4px;background:var(--panel)}
+details.tog>summary{display:flex;align-items:center;gap:12px;list-style:none;padding:14px 20px;font:700 1.15rem var(--serif)}
+details.tog>summary::-webkit-details-marker{display:none}
+details.tog>summary .cnt{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 8px;border-radius:999px;background:rgba(127,127,127,.2);font:700 .8rem var(--sans)}
+details.tog>summary::after{content:"Hide";margin-left:auto;padding:4px 14px;border:1px solid var(--line);border-radius:999px;font:700 .85rem var(--sans)}
+details.tog:not([open])>summary::after{content:"Show"}
+details.tog>summary:hover::after{border-color:var(--amber)}
+details.tog .tablewrap{margin:0}
+details.tog table{border-left:0;border-right:0;border-bottom:0}
+table.metatbl{min-width:820px;font-size:.96rem}
+table.metatbl th,table.metatbl td{padding:10px 14px}
+table.metatbl tbody th{position:sticky;left:0;background:var(--panel);color:var(--ink);font-weight:700;white-space:nowrap}
+table.metatbl tbody tr:nth-child(even){background:rgba(127,127,127,.08)}
+table.metatbl tbody tr:nth-child(even) th{background:color-mix(in srgb,var(--panel) 92%,#808080)}
+table.metatbl td.src,table.metatbl td.dmg,table.metatbl td.ss{white-space:nowrap}
+table.metatbl td.src abbr{text-decoration:none;cursor:help}
+.srcnote{margin:18px 0 0;color:var(--muted);font-size:.9rem}
+.srcnote abbr{text-decoration:none;font-weight:700}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:inherit;font:inherit;font-size:.95rem;cursor:pointer;transition:background .15s}
+.pill:hover{border-color:var(--amber)}
+.pill .cnt{display:inline-grid;place-items:center;min-width:24px;height:20px;padding:0 6px;border-radius:999px;background:rgba(127,127,127,.2);font:700 .75rem var(--sans)}
+.pill[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1b2338;font-weight:700}
+.pill[aria-pressed=true] .cnt{background:rgba(27,35,56,.15)}
+tr[hidden]{display:none}
+@media print{details.tog>summary::after{display:none}}
+
+/* technique & superior-strike cards (subpages) */
+.techs{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));margin:20px 0}
+.tech{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--amber);border-radius:4px;scroll-margin-top:calc(var(--side-h,0px) + 90px)}
+.tech header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 20px 8px}
+.sec .tech h3{margin:0;font:700 1.25rem/1.3 var(--serif)}
+.tech .src{flex:none;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.tech .prereq{margin:0;padding:9px 20px;background:rgba(127,127,127,.13);font-size:.92rem;line-height:1.5}
+.tech .body{padding:14px 20px 6px}
+.tech .body p{margin:0 0 .8em;font-size:.98rem;line-height:1.65}
+.tech .body b{font-family:var(--serif)}
+.tech .meta{margin:0;padding:0 20px 14px;color:var(--muted);font-size:.9rem;line-height:1.5}
+.tech .body+.meta{padding-top:6px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.tech .meta b{color:var(--ink)}
+.sec .techs a,.tech a{text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
+.quote{max-width:60ch}
+
+/* technique tree overview */
+.tree{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 8px}
+.tcol{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:4px}
+.tcol h4{margin:0;font:700 1.05rem var(--serif)}
+.tcol span{color:var(--muted);font-size:.85rem;margin-top:-4px}
+.tcol a{padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-decoration:none;font-size:.93rem;line-height:1.35}
+.tcol a:hover{border-color:var(--amber)}
+.tcol+.tcol::before{content:"→";position:absolute;left:-14px;top:50%;transform:translate(-50%,-50%);color:var(--muted);font-weight:700}
+.treenote{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+@media(max-width:860px){.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.tcol+.tcol::before{display:none}}
+@media(max-width:520px){.tree{grid-template-columns:1fr}}

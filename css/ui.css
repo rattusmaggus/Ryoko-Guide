@@ -1,0 +1,57 @@
+/* ui.css - shared by every tabbed page. Load it LAST (after style/kaiju/page css).
+   1. headings for sections merged into one tab
+   2. sticky sub-buttons (the second row of buttons that changes a table)
+   3. "Hide / Show" wrapper for long tables
+   --side-h (mobile top bar) and --toc-h (tab bar) are set by js/kaiju.js */
+
+/* 0. tab buttons - also defined in crafting.css; repeated here so every tabbed page gets them */
+.toc button,.pilltabs button{display:block;white-space:nowrap;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:inherit;font:inherit;font-size:.95rem;cursor:pointer;transition:background .15s,color .15s}
+.toc button:hover,.pilltabs button:hover{border-color:var(--amber)}
+.toc button.on,.pilltabs button.on,.toc button[aria-selected=true],.pilltabs button[aria-selected=true]{background:var(--amber);border-color:var(--amber);color:#1b2338;font-weight:700}
+.pilltabs{display:flex;flex-wrap:wrap;gap:8px}
+.pilltabs[hidden],.tocbar[hidden],[role=tabpanel][hidden]{display:none}
+.subpanel h3{margin:0 0 14px;font:700 1.3rem/1.3 var(--serif)}
+
+/* 1. merged sections */
+.part{scroll-margin-top:calc(var(--side-h,0px) + var(--toc-h,0px) + 16px)}
+.sec .part>h3.pt{margin:44px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sec>h2+.part>h3.pt{margin-top:0}
+.sec .quote+h2,.sec>.quote:first-child{margin-top:0}
+.sec>.quote{margin-bottom:32px}
+
+/* 2. sticky sub-buttons: they stay just under the tab bar while the table scrolls */
+.pilltabs{position:sticky;top:calc(var(--side-h,0px) + var(--toc-h,0px));z-index:14;
+  margin:0 -6vw 22px;padding:10px 6vw;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+details.tog>.pills{position:sticky;top:calc(var(--side-h,0px) + var(--toc-h,0px));z-index:13;
+  background:color-mix(in srgb,var(--panel) 94%,transparent);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media(max-width:700px){
+  .pilltabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .pilltabs button{flex:none}
+  details.tog>.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 14px}
+  details.tog>.pills .pill{flex:none}
+}
+/* subpanels/tables jumped to by a link must not hide under the sticky bars */
+.subpanel{scroll-margin-top:calc(var(--side-h,0px) + var(--toc-h,0px) + 70px)}
+
+/* 3. hide / show wrapper for long tables */
+details.tog{margin:16px 0;border:1px solid var(--line);border-top:5px solid var(--amber);border-radius:4px;background:var(--panel)}
+details.tog>summary{display:flex;align-items:center;gap:12px;list-style:none;padding:14px 20px;font:700 1.15rem var(--serif);cursor:pointer}
+details.tog>summary::-webkit-details-marker{display:none}
+details.tog>summary .cnt{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 8px;border-radius:999px;background:rgba(127,127,127,.2);font:700 .8rem var(--sans);white-space:nowrap}
+details.tog>summary::after{content:"Hide";margin-left:auto;padding:4px 14px;border:1px solid var(--line);border-radius:999px;font:700 .85rem var(--sans)}
+details.tog:not([open])>summary::after{content:"Show"}
+details.tog>summary:hover::after{border-color:var(--amber)}
+details.tog:not([open])>summary{border-bottom:0}
+details.tog .tablewrap{margin:0}
+details.tog table{border-left:0;border-right:0;border-bottom:0}
+details.tog>.tog-body{padding:4px 20px 20px}
+details.tog>.tog-body>.hvgrid{margin:14px 0 0}
+
+/* notes that sit directly under the recipe tables */
+.recnotes{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.recnotes p:first-child{margin-bottom:.5em;color:var(--ink)}
+@media print{details.tog>summary::after{display:none}.pilltabs,details.tog>.pills{position:static}}

@@ -1,0 +1,11 @@
+.combos{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));margin:20px 0}
+.combo{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--amber);border-radius:4px}
+.combo.ranged{border-top-color:#5b78c7}
+.combo.spell{border-top-color:#a05a8c}
+.combo h3{margin:0;padding:16px 20px 12px;font:700 1.2rem/1.3 var(--serif)}
+.combo .pre{margin:0;padding:10px 20px;background:rgba(127,127,127,.13);font-size:.92rem;line-height:1.5}
+.combo .body{display:grid;gap:12px;padding:14px 20px 18px}
+.combo .body p{margin:0;font-size:.98rem;line-height:1.65}
+.combo .body b{display:block;margin-bottom:2px;font-family:var(--serif)}
+.combo ul{margin:6px 0 0;padding-left:1.2em}
+.combo li{margin:0 0 .4em}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spells | Ryokko Guide to Yokai Realm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/kaiju.css"><link rel="stylesheet" href="../css/spells.css"><script src="../js/script.js"></script><script src="../js/kaiju.js" defer></script>
+<script src="../js/spells-data.js"></script><script src="../js/spells.js" defer></script></head>
+<body>
+<aside class="side" data-page="player-options/spells.html"></aside><script src="../js/nav.js"></script>
+<main><header class="hero"><img class="banner" src="../img/spell-header.jpg" alt="Spell header placeholder artwork"><h1>Spells</h1><p>Behold! A plethora of magical morsels for your magicians and mages to monopolise! This chapter contains 62 spells; 44 brand new ones and 18 from other Loot Tavern publications, included here for your convenience. The spells are listed alphabetically.</p></header>
+<div class="content">
+<section class="sec" id="overview"><h2>About spells</h2>
+<div class="note"><b class="t">Biomancy</b><p>Biomantic spells revolve around living matter and its manipulation. If you'd rather not use the school of biomancy in your world, you can elect to use the alternative school of magic supplied in the spell's meta data line. For example, feverskin's "5th-level biomancy* (*can be replaced with evocation)" means that, if you elect to include biomancy in your world, it can be a biomancy spell. If you don't, it's an evocation spell. You can also have it exist in both schools simultaneously, allowing a School of Evocation or School of Biomancy wizard (see Heliana's Guide) to learn and use it as if it came from the school of magic with which they were affiliated.</p></div>
+<a class="gotolist" href="#list"><span class="gt">Spell list</span><span class="gd">Browse all <b id="ov-count">63</b> spells. Filter by class, school or level, and sort by name or level.</span><span class="go">Open</span></a>
+</section>
+<section class="sec" id="list" hidden><h2>Spell list</h2>
+<div class="spellbar" role="search" aria-label="Filter and sort spells">
+<div class="sb-group sb-filter">
+<div class="sb-head"><span class="sb-title">Filter</span><button type="button" class="linkbtn" id="s-reset">Reset filters</button></div>
+<div class="sb-fields">
+<div><label for="f-class">Class</label><select id="f-class"></select></div>
+<div><label for="f-school">School</label><select id="f-school"></select></div>
+<div><label for="f-level">Level</label><select id="f-level"></select></div>
+</div></div>
+<div class="sb-group sb-sort">
+<div class="sb-head"><span class="sb-title">Sort</span></div>
+<div class="sb-fields"><div><label for="f-sort">Order by</label><select id="f-sort"><option value="name-asc">Name (A–Z)</option><option value="name-desc">Name (Z–A)</option><option value="level-asc">Level (low to high)</option><option value="level-desc">Level (high to low)</option></select></div></div>
+</div>
+</div>
+<div class="srow"><p class="scount" id="s-count" aria-live="polite"></p><button type="button" id="s-toggle">Expand all</button></div>
+<div id="spell-list"></div>
+<div class="sempty" id="s-empty" hidden><p>No spells match these filters.</p><button type="button">Reset filters</button></div>
+</section>
+</div>
+<footer class="foot">Ryokko Guide to Yokai Realm · Campaign rules</footer></main>
+</body></html>

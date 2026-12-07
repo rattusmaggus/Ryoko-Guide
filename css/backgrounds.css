@@ -1,0 +1,27 @@
+/* Backgrounds page. Loads after style.css and kaiju.css; ui.css loads last (tabs, hide/show wrapper). */
+.content.pad{padding-top:32px}
+.hint{margin:20px 0 0;color:var(--muted);font-size:.95rem}
+.sec p a,.hint a{color:inherit;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
+.bgsrc{margin:6px 0 18px;font-size:.85rem;font-weight:700;color:var(--muted)}
+
+/* feat entry inside the background stat list */
+.featopt{margin:0 0 14px}.featopt:last-child{margin-bottom:0}
+.featopt .fl{margin:0 0 6px;font:700 1.05rem var(--serif)}
+.featopt .fl a{color:inherit;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
+.featopt .fl .go{margin-left:6px;font:700 .8rem var(--sans);color:var(--plum)}
+@media(prefers-color-scheme:dark){.featopt .fl .go{color:var(--amber)}}
+.featopt details{margin:0;background:var(--bg)}
+.featopt summary{padding:10px 16px;font:700 .95rem var(--sans)}
+.featopt .in{padding:14px 18px 6px}
+.featopt .in ul{margin:0 0 .9em;padding-left:1.2em}
+.featopt .in li{margin:0 0 .6em}
+.featopt .in li ul{margin:.6em 0 .2em}
+.featopt .in p.fn,.featopt .in p.src{font-size:.88rem;color:var(--muted)}
+.featopt .pre{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--indigo);color:#e8eae4;font-size:.82rem;font-weight:700}
+
+/* d6 tables */
+table.chars{min-width:480px;margin:0}
+table.chars th:first-child,table.chars td.d{width:3.5em;text-align:center}
+table.chars td.d{font-weight:700;white-space:nowrap}
+details.tog .tog-body>.tablewrap{margin:18px 0 0}
+details.tog .tog-body>p{max-width:70ch;margin:0}
